@@ -18,10 +18,9 @@ If none of the available bunnies are the right fit, you're never required to cho
 
 This flexible process allows you to wait for the right bunny while keeping your priority position on our waitlist.
 
-### Waitlist Deposit
+### Waitlist Fee
 
-The waitlist deposit is $49. Once you adopt a bunny from CBA Rabbitry, the $49 deposit will be applied toward the total adoption price of your bunny.
-The waitlist deposit is non-refundable, as we use the waitlist to plan our breeding and future litters based on customer preferences and demand.
+The waitlist Fee is $49 *non-refundable*. We use the waitlist fee to plan our breeding and future litters based on customer preferences and demand, and provide the early access communication service to our customers. Once you adopt a bunny from CBA Rabbitry, the $49 fee can also be used as deposit applied toward the total adoption price of your bunny.
 
 ### How to Join
 
@@ -48,3 +47,5 @@ We appreciate your patience and support in maintaining a responsible and ethical
 1. Kindly read through our [Sales Policy](/sales-policy/) to make sure our adoption terms are the right fit for you.
 
 2. If you are unable to pick up your bunny from us in Seattle, WA, you will need to work with us to arrange transportation. See our [Pricing & Transportation](/pricing/) page for estimated costs.
+
+3. By Submitting Waitlist fee, you confirmed read and accepts all information listed in this page.
