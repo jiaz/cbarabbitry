@@ -5,10 +5,11 @@ color: "Lilac"
 color_rarity: "★★★★☆"
 sex: "Boy"
 dob: "2026-09-21"
-available: true
+available: false
 # early_access: true
-reserved: true
-reserved_by: Katryna (Waitlist Families)
+# reserved: true
+# reserved_by: Katryna (Waitlist Families)
+new_home: "WA State"
 health: "Healthy"
 socialized: true
 showline: true

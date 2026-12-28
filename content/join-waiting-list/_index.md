@@ -20,7 +20,7 @@ This flexible process allows you to wait for the right bunny while keeping your 
 
 ### Waitlist Fee
 
-The waitlist Fee is $49 *non-refundable*. We use the waitlist fee to plan our breeding and future litters based on customer preferences and demand, and provide the early access communication service to our customers. Once you adopt a bunny from CBA Rabbitry, the $49 fee can also be used as deposit applied toward the total adoption price of your bunny.
+The waitlist fee is $49. We use the waitlist fee to plan our breeding and future litters based on customer preferences and demand, and provide the early access communication service to our customers. Once you adopt a bunny from CBA Rabbitry, the $49 fee can also be used as deposit applied toward the total adoption price of your bunny. The waitlist fee is *non-refundable*.
 
 ### How to Join
 
@@ -28,7 +28,7 @@ Please use the payment button below to submit your waitlist fee and preferences.
 
 ### Waiting Time
 
-Our typical wait time is approximately {{< estimated-wait-time >}}, depending on the current size of our waitlist and your preferred bunny characteristics, if you have more specific or rare your preferences, the waiting time might be longer than that.
+Our typical wait time is approximately {{< estimated-wait-time >}}, waiting time varies depending on the current size of our waitlist and your preferred bunny characteristics, if you have more specific or rare your preferences, the waiting time might be longer than that.
 We encourage families to join the waitlist as early as possible, When your turn comes you can either choose a bunny or pass and remain on the waitlist for future litters.
 
 ### Our Commitment
