@@ -34,6 +34,15 @@ theme = "ananke"
   # Custom CSS
   custom_css = ["/css/custom.css"]
 
+# Keep family originals in static/ and also expose them to Hugo's image processor.
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static/images/families"
+    target = "assets/images/families"
+
 [menu]
   [[menu.main]]
     name = "Home"

@@ -20,6 +20,9 @@
         <a href="/bunnies-for-adoption/" class="cba-nav-link{{ if hasPrefix $cur.RelPermalink "/bunnies-for-adoption" }} cba-nav-active{{ end }}">Adopt Bunnies</a>
       </li>
       <li>
+        <a href="/cba-family/" class="cba-nav-link{{ if eq $cur.Section "cba-family" }} cba-nav-active{{ end }}"{{ if eq $cur.Section "cba-family" }} aria-current="page"{{ end }}>CBA Family</a>
+      </li>
+      <li>
         <a href="/join-waiting-list/" class="cba-nav-link{{ if hasPrefix $cur.RelPermalink "/join-waiting-list" }} cba-nav-active{{ end }}">Waiting List</a>
       </li>
       <li>
@@ -61,6 +64,7 @@
   <button class="cba-nav-overlay-close" id="cba-overlay-close" aria-label="Close menu">✕</button>
   <a href="/news/">News &amp; Events</a>
   <a href="/bunnies-for-adoption/">Adopt Bunnies</a>
+  <a href="/cba-family/"{{ if eq $cur.Section "cba-family" }} aria-current="page"{{ end }}>CBA Family</a>
   <a href="/join-waiting-list/">Waiting List</a>
   <a href="/pricing/">Pricing</a>
   <a href="/sales-policy/">Sales Policy</a>

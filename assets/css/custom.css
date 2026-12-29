@@ -247,8 +247,10 @@ p, li {
   z-index: 1001;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1.75rem;
+  justify-content: safe center;
+  gap: clamp(0.75rem, 3.5vh, 1.75rem);
+  padding: 4rem 1rem 1.25rem;
+  overflow-y: auto;
 }
 .cba-nav-overlay.is-open { display: flex; }
 .cba-nav-overlay a,
@@ -2153,6 +2155,198 @@ p, li {
 }
 .cba-footer-copy em { font-style: italic; }
 
+/* ─── CBA Family photo album ──────────────────────────────────────────── */
+.cba-family {
+  background: var(--cba-cream);
+  padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) clamp(3rem, 7vw, 5rem);
+}
+
+.cba-family-hero,
+.cba-family-album {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.cba-family-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 5vw, 4.25rem);
+  background: linear-gradient(125deg, var(--cba-off-white), var(--cba-cream-alt));
+  border: 1px solid var(--cba-tan-light);
+  border-radius: 1.25rem;
+}
+
+.cba-family-eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--cba-accent-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cba-family-hero h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(3rem, 7vw, 5.25rem);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.cba-family-intro p {
+  max-width: 44ch;
+  margin: 1rem 0 1.5rem;
+}
+
+.cba-family-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cba-family-illustration {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+}
+
+.cba-family-album {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+.cba-family-section-heading h2 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.95rem, 4vw, 2.75rem);
+}
+
+.cba-family-section-heading p { margin: 0; }
+
+.cba-family-carousel {
+  max-width: 760px;
+  margin: 1.25rem auto 0;
+}
+
+.cba-family-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.cba-family-controls[hidden] { display: none; }
+
+.cba-family-controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--cba-accent);
+  border-radius: 50%;
+  background: var(--cba-off-white);
+  color: var(--cba-accent-muted);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.cba-family-controls button:not([aria-disabled="true"]):hover {
+  background: var(--cba-accent-muted);
+  color: #fff;
+}
+
+.cba-family-controls button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cba-family-count {
+  color: var(--cba-dark-mid);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cba-family-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 0.85rem;
+}
+
+.cba-family-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.cba-family-photo {
+  height: 100%;
+  margin: 0;
+  padding: 0.5rem;
+  background: var(--cba-off-white);
+  border: 1px solid var(--cba-tan-light);
+  border-radius: 0.85rem;
+}
+
+.cba-family-photo-link {
+  display: block;
+  border-radius: 0.45rem;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--cba-cream-alt);
+  cursor: zoom-in;
+}
+
+.cba-family-photo-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cba-family-photo figcaption {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0.45rem 0.35rem;
+  color: var(--cba-dark-mid);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.cba-family-photo figcaption strong {
+  color: var(--cba-dark);
+  font-size: 1rem;
+}
+
+.cba-family a:focus-visible,
+.cba-family button:focus-visible,
+.cba-family-track:focus-visible {
+  outline: 2px solid var(--cba-accent-muted);
+  outline-offset: 3px;
+}
+
+.cba-family-empty {
+  margin: 1rem 0 0;
+  padding: 1.25rem;
+  background: var(--cba-off-white);
+  border: 1px dashed var(--cba-warm-tan);
+  border-radius: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .cba-family-hero { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .cba-family-intro p { margin-inline: auto; }
+  .cba-family-actions { justify-content: center; }
+  .cba-family-illustration { max-width: 190px; }
+}
+
 /* ─── 15. Responsive ───────────────────────────────────────────────────── */
 @media (max-width: 900px) {
   .cba-about-blurb-inner {
@@ -2163,11 +2357,12 @@ p, li {
   .cba-about-photo { height: 280px; }
 }
 
-@media (max-width: 768px) {
-  /* Nav mobile */
+@media (max-width: 1160px) {
   .cba-nav-links, .cba-nav-social { display: none; }
   .cba-nav-hamburger { display: flex; }
+}
 
+@media (max-width: 768px) {
   /* Trust strip */
   .cba-trust-strip-inner { grid-template-columns: 1fr; gap: 1.75rem; }
 
