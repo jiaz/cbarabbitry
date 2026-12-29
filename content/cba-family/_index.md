@@ -1,6 +1,7 @@
 ---
 title: "CBA Family"
 description: "A photo album of CBA Rabbitry bunnies at home, shared by their adoptive families."
+cover_photo: "cbaf_harper1.jpeg"
 photo_details: {}
 placeholder_photo:
   image: "gallery-preview.jpg"

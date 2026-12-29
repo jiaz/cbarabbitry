@@ -44,7 +44,7 @@ photo_details:
     caption: "Snowflake’s favorite spot for an afternoon nap."
 ```
 
-Hugo creates the gallery thumbnail and larger view. A configured placeholder is shown only if the placeholder file exists and there are no family photos.
+Hugo creates the gallery thumbnail and larger view. Set `cover_photo` in the page’s front matter to show a specific photo first; the remaining photos stay in filename order. A configured placeholder is shown only if the placeholder file exists and there are no family photos.
 
 ---
 

@@ -21,7 +21,12 @@
     {{ $label := "Family photo" }}
     {{ with $bunny }}{{ $label = printf "%s’s home" . }}{{ end }}
     {{ $alt := $info.alt | default $label }}
-    {{ $slides = $slides | append (dict "label" $label "alt" $alt "caption" $info.caption "image" .) }}
+    {{ $slide := dict "label" $label "alt" $alt "caption" $info.caption "image" . }}
+    {{ if eq $filename $.Params.cover_photo }}
+      {{ $slides = (slice $slide) | append $slides }}
+    {{ else }}
+      {{ $slides = $slides | append $slide }}
+    {{ end }}
   {{ end }}
 {{ end }}
 {{ $hasFamilyPhotos := gt (len $slides) 0 }}
