@@ -1,6 +1,6 @@
 ---
 title: "Contact"
-description: "Get in touch with CBA Rabbitry — reach us by email, phone, WhatsApp and we'll respond within 48 hours."
+description: "Get in touch with CBA Rabbitry — reach out us and we'll respond within 48 hours."
 ---
 
 ## Contact
@@ -21,4 +21,4 @@ description: "Get in touch with CBA Rabbitry — reach us by email, phone, Whats
 
 **Rednote (小红书):** CBA Rabbitry
 
-Email, phone, and WeChat are our primary contact methods — we will respond within 24 hours. You are also welcome to reach out via any of the other channels above!
+Email, Phone, Facebook messager, and WhatsApp are our primary contact methods — we will respond within 24 hours. You are also welcome to reach out via any of the other channels above!
