@@ -5,7 +5,7 @@
     <div class="cba-form-split-info">
       <h2 class="cba-form-split-info-title">Get in Touch</h2>
       <p>We love hearing from bunny lovers! Whether you have questions about our available bunnies, rabbit care, or are
-        ready to start the adoption process — we're here to help. Reach us by email, phone, or WeChat and we'll respond within 48 hours.</p>
+        ready to start the adoption process — we're here to help. Reach us by email, phone, {{ if site.Params.whatsapp_url }}WhatsApp, {{ end }}or WeChat and we'll respond within 48 hours.</p>
       <div class="cba-contact-detail">
         <span>📧</span>
         <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
@@ -14,6 +14,12 @@
         <span>📞</span>
         <a href="tel:{{ site.Params.phone | replaceRE `[^0-9]` `` }}">{{ site.Params.phone }}</a>
       </div>
+      {{ with site.Params.whatsapp_url }}
+      <div class="cba-contact-detail">
+        <span aria-hidden="true">💬</span>
+        <a href="{{ . }}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+      {{ end }}
       {{ with site.Params.wechat_id }}
       <div class="cba-contact-detail">
         <span>💬</span>
