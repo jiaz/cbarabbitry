@@ -106,7 +106,10 @@
       </div>
       {{ end }}
     </div>
-    {{ if $multiple }}<script src="{{ "js/cba-family-carousel.js" | relURL }}" defer></script>{{ end }}
+    {{ if $multiple }}
+      {{ $script := resources.Get "js/cba-family-carousel.js" | fingerprint }}
+      <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+    {{ end }}
     {{ else }}
       <p class="cba-family-empty">No family photos yet. If you’ve adopted a CBA bunny, we’d love for yours to be one of the first in the album.</p>
     {{ end }}
