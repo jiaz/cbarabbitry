@@ -1,4 +1,17 @@
 {{ $cur := . }}
+{{ $links := slice }}
+{{ if site.Params.show_news_in_menu }}
+  {{ $links = $links | append (dict "section" "news" "label" "News & Events") }}
+{{ end }}
+{{ $links = $links | append (slice
+  (dict "section" "bunnies-for-adoption" "label" "Adopt Bunnies")
+  (dict "section" "join-waiting-list" "label" "Waiting List")
+  (dict "section" "pricing" "label" "Pricing")
+  (dict "section" "cba-family" "label" "CBA Family")
+  (dict "section" "partner-friends" "label" "Partners")
+  (dict "section" "contact" "label" "Contact")
+  (dict "section" "sales-policy" "label" "Sales Policy")
+) }}
 
 <nav class="cba-nav" id="cba-nav" role="navigation" aria-label="Main navigation">
   <div class="cba-nav-inner">
@@ -13,30 +26,12 @@
     </button>
 
     <ul class="cba-nav-links" role="list">
+      {{ range $links }}
+      {{ $href := printf "/%s/" .section }}
       <li>
-        <a href="/news/" class="cba-nav-link{{ if hasPrefix $cur.RelPermalink "/news" }} cba-nav-active{{ end }}">News &amp; Events</a>
+        <a href="{{ $href }}" class="cba-nav-link{{ if eq $cur.Section .section }} cba-nav-active{{ end }}"{{ if eq $cur.RelPermalink $href }} aria-current="page"{{ end }}>{{ .label }}</a>
       </li>
-      <li>
-        <a href="/bunnies-for-adoption/" class="cba-nav-link{{ if hasPrefix $cur.RelPermalink "/bunnies-for-adoption" }} cba-nav-active{{ end }}">Adopt Bunnies</a>
-      </li>
-      <li>
-        <a href="/cba-family/" class="cba-nav-link{{ if eq $cur.Section "cba-family" }} cba-nav-active{{ end }}"{{ if eq $cur.Section "cba-family" }} aria-current="page"{{ end }}>CBA Family</a>
-      </li>
-      <li>
-        <a href="/join-waiting-list/" class="cba-nav-link{{ if hasPrefix $cur.RelPermalink "/join-waiting-list" }} cba-nav-active{{ end }}">Waiting List</a>
-      </li>
-      <li>
-        <a href="/pricing/" class="cba-nav-link{{ if hasPrefix $cur.RelPermalink "/pricing" }} cba-nav-active{{ end }}">Pricing</a>
-      </li>
-      <li>
-        <a href="/sales-policy/" class="cba-nav-link{{ if hasPrefix $cur.RelPermalink "/sales-policy" }} cba-nav-active{{ end }}">Sales Policy</a>
-      </li>
-      <li>
-        <a href="/partner-friends/" class="cba-nav-link{{ if hasPrefix $cur.RelPermalink "/partner-friends" }} cba-nav-active{{ end }}">Partners</a>
-      </li>
-      <li>
-        <a href="/contact/" class="cba-nav-link{{ if hasPrefix $cur.RelPermalink "/contact" }} cba-nav-active{{ end }}">Contact</a>
-      </li>
+      {{ end }}
     </ul>
 
     <div class="cba-nav-social">
@@ -62,14 +57,10 @@
 <!-- Mobile overlay -->
 <div class="cba-nav-overlay" id="cba-nav-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
   <button class="cba-nav-overlay-close" id="cba-overlay-close" aria-label="Close menu">✕</button>
-  <a href="/news/">News &amp; Events</a>
-  <a href="/bunnies-for-adoption/">Adopt Bunnies</a>
-  <a href="/cba-family/"{{ if eq $cur.Section "cba-family" }} aria-current="page"{{ end }}>CBA Family</a>
-  <a href="/join-waiting-list/">Waiting List</a>
-  <a href="/pricing/">Pricing</a>
-  <a href="/sales-policy/">Sales Policy</a>
-  <a href="/partner-friends/">Partners</a>
-  <a href="/contact/">Contact</a>
+  {{ range $links }}
+  {{ $href := printf "/%s/" .section }}
+  <a href="{{ $href }}"{{ if eq $cur.RelPermalink $href }} aria-current="page"{{ end }}>{{ .label }}</a>
+  {{ end }}
 </div>
 
 <script>

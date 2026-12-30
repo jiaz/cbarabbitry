@@ -9,6 +9,7 @@ theme = "ananke"
   text_color = ""
   background_color_class = "bg-near-white"
   recent_posts_number = 3
+  show_news_in_menu = false # Keep /news/ available by direct link.
 
   # Contact info
   email = "cbarabbitry@gmail.com"
