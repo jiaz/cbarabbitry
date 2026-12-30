@@ -33,7 +33,7 @@ Write a description of the bunny here.
 ## How to Add a CBA Family Photo
 
 1. Use only adopter-submitted photos approved for the public gallery. All files in `static/images/families/` are public. Remove location metadata and avoid private details in the image or caption.
-2. Place the JPEG, PNG, WebP, or GIF in `static/images/families/`. Hugo picks up photos automatically on the next build, in filename order. A descriptive name such as `snowflake-01.jpg` gives the photo a readable default label.
+2. Place the JPEG, PNG, WebP, or GIF in `static/images/families/`. Hugo picks up photos automatically on the next build. A descriptive name such as `snowflake-01.jpg` gives the photo a readable default label.
 3. Optionally, add a bunny name, descriptive alt text, or a caption in `content/cba-family/_index.md`. Use the lowercase path relative to the photos folder as the key. No entry is needed to display a photo.
 
 ```yaml
@@ -44,7 +44,7 @@ photo_details:
     caption: "Snowflake’s favorite spot for an afternoon nap."
 ```
 
-Hugo creates the gallery thumbnail and larger view. Set `cover_photo` in the page’s front matter to show a specific photo first; the remaining photos stay in filename order. A configured placeholder is shown only if the placeholder file exists and there are no family photos.
+Hugo creates an optimized image for each slide. Set `cover_photo` in the page’s front matter to keep a specific photo first. At each build the other photos are shuffled, with photos of the same bunny kept apart whenever possible, including when the carousel loops. A configured placeholder is shown only if the placeholder file exists and there are no family photos.
 
 ---
 

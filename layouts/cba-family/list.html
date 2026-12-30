@@ -8,27 +8,24 @@
 {{ $placeholder := .Params.placeholder_photo | default (dict) }}
 {{ $photos := resources.Match (printf "%s**" $folder) }}
 {{ $slides := slice }}
-{{ range sort $photos "Name" }}
+{{ range $photos }}
   {{ $filename := strings.TrimPrefix $folder (strings.TrimPrefix "/" .Name) }}
   {{ $ext := path.Ext $filename }}
   {{ if and (in (slice ".jpg" ".jpeg" ".png" ".webp" ".gif") (lower $ext)) (ne $filename $placeholder.image) }}
     {{ $info := index $details (lower $filename) | default (dict) }}
     {{ $stem := strings.TrimSuffix $ext (path.Base $filename) }}
-    {{ $name := replaceRE `(?i)^cbaf[_-]` "" $stem }}
+    {{ $name := replaceRE `(?i)^cbaf?[_-]` "" $stem }}
     {{ $name = replaceRE `[_-]*[0-9]+$` "" $name }}
     {{ $name = replaceRE `[_-]+` " " $name | title }}
-    {{ $bunny := $info.bunny | default $name }}
+    {{ $bunny := strings.TrimSpace ($info.bunny | default $name) }}
+    {{ $group := lower $bunny | default (printf "photo:%s" $filename) }}
     {{ $label := "Family photo" }}
     {{ with $bunny }}{{ $label = printf "%s’s home" . }}{{ end }}
     {{ $alt := $info.alt | default $label }}
-    {{ $slide := dict "label" $label "alt" $alt "caption" $info.caption "image" . }}
-    {{ if eq $filename $.Params.cover_photo }}
-      {{ $slides = (slice $slide) | append $slides }}
-    {{ else }}
-      {{ $slides = $slides | append $slide }}
-    {{ end }}
+    {{ $slides = $slides | append (dict "label" $label "alt" $alt "caption" $info.caption "image" . "filename" $filename "group" $group) }}
   {{ end }}
 {{ end }}
+{{ $slides = partial "family-photo-order.html" (dict "slides" $slides "cover" (.Params.cover_photo | default "")) }}
 {{ $hasFamilyPhotos := gt (len $slides) 0 }}
 {{ if not $hasFamilyPhotos }}
   {{ with $placeholder.image }}
@@ -71,35 +68,43 @@
   <section class="cba-family-album" id="family-album" aria-labelledby="family-album-title">
     <header class="cba-family-section-heading">
       <h2 id="family-album-title">The family album</h2>
-      {{ if $hasFamilyPhotos }}<p>Choose a photo to see it larger.</p>{{ else if $slides }}<p>No family photos are posted yet. Here’s a preview of the gallery.</p>{{ end }}
+      {{ if and (not $hasFamilyPhotos) $slides }}<p>No family photos are posted yet. Here’s a preview of the gallery.</p>{{ end }}
     </header>
     {{ with $slides }}
     {{ $multiple := gt (len .) 1 }}
-    <div class="cba-family-carousel"{{ if $multiple }} data-family-carousel{{ end }}>
+    <div class="cba-carousel cba-family-carousel"{{ if $multiple }} data-family-carousel{{ end }}>
+      <div class="cba-carousel-track cba-family-stage">
+        <ol class="cba-family-track" id="family-photos" role="list"{{ if $multiple }} tabindex="0" aria-label="Family photos. Swipe, scroll, or use the arrow keys to browse."{{ end }}>
+          {{ range $index, $slide := . }}
+            {{ $thumb := $slide.image.Fit "900x900 webp q82" }}
+            <li class="cba-family-slide">
+              <figure class="cba-family-photo">
+                <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $slide.alt }}"{{ if $index }} loading="lazy"{{ end }} decoding="async">
+                <figcaption class="cba-carousel-caption">
+                  <strong>{{ $slide.label }}</strong>
+                  {{ with $slide.caption }}<span>{{ . }}</span>{{ end }}
+                </figcaption>
+              </figure>
+            </li>
+          {{ end }}
+        </ol>
+        {{ if $multiple }}
+        <div data-family-arrows hidden>
+          <button type="button" class="cba-carousel-btn cba-carousel-prev" data-family-prev aria-label="Previous photo" aria-controls="family-photos"><span aria-hidden="true">←</span></button>
+          <button type="button" class="cba-carousel-btn cba-carousel-next" data-family-next aria-label="Next photo" aria-controls="family-photos"><span aria-hidden="true">→</span></button>
+        </div>
+        {{ end }}
+      </div>
       {{ if $multiple }}
       <div class="cba-family-controls" hidden>
-        <button type="button" data-family-prev aria-label="Previous photo" aria-controls="family-photos" aria-disabled="true"><span aria-hidden="true">←</span></button>
-        <span class="cba-family-count" role="status">Photo 1 of {{ len . }}</span>
-        <button type="button" data-family-next aria-label="Next photo" aria-controls="family-photos" aria-disabled="false"><span aria-hidden="true">→</span></button>
+        <div class="cba-carousel-dots" role="group" aria-label="Choose a photo">
+          {{ range $index, $slide := . }}
+          <button type="button" class="cba-carousel-dot{{ if not $index }} active{{ end }}" data-family-dot aria-label="Photo {{ add $index 1 }}: {{ $slide.label }}" aria-controls="family-photos"{{ if not $index }} aria-current="true"{{ end }}></button>
+          {{ end }}
+        </div>
+        <span class="cba-family-count" aria-live="off" aria-atomic="true">Photo 1 of {{ len . }}</span>
       </div>
       {{ end }}
-      <ol class="cba-family-track" id="family-photos" role="list"{{ if $multiple }} tabindex="0" aria-label="Family photos. Swipe, scroll, or use the arrow keys to browse."{{ end }}>
-        {{ range $index, $slide := . }}
-          {{ $thumb := $slide.image.Fit "900x900 webp q82" }}
-          {{ $full := $slide.image.Fit "1600x1600 webp q88" }}
-          <li class="cba-family-slide">
-            <figure class="cba-family-photo">
-              <a class="cba-family-photo-link" href="{{ $full.RelPermalink }}" aria-label="View larger photo: {{ $slide.alt }}">
-                <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $slide.alt }}"{{ if $index }} loading="lazy"{{ end }} decoding="async">
-              </a>
-              <figcaption>
-                <strong>{{ $slide.label }}</strong>
-                {{ with $slide.caption }}<span>{{ . }}</span>{{ end }}
-              </figcaption>
-            </figure>
-          </li>
-        {{ end }}
-      </ol>
     </div>
     {{ if $multiple }}<script src="{{ "js/cba-family-carousel.js" | relURL }}" defer></script>{{ end }}
     {{ else }}

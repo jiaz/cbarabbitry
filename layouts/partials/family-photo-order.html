@@ -1,0 +1,51 @@
+{{- $ordered := slice -}}
+{{- if .slides -}}
+  {{- $keys := slice -}}
+  {{- range .slides -}}
+    {{- $keys = $keys | append .group -}}
+  {{- end -}}
+  {{- $groups := slice -}}
+  {{- $largest := slice -}}
+  {{- range shuffle (uniq $keys) -}}
+    {{- $group := shuffle (where $.slides "group" .) -}}
+    {{- if gt (len $group) (len $largest) -}}
+      {{- if $largest -}}{{- $groups = $groups | append (dict "photos" $largest) -}}{{- end -}}
+      {{- $largest = $group -}}
+    {{- else -}}
+      {{- $groups = $groups | append (dict "photos" $group) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{/* Start a gap after each photo of the most-photographed bunny. Deal each other
+       bunny across distinct gaps so repeats are avoided even when the carousel loops.
+       If there aren't enough photos to fill all gaps, the remaining repeats are unavoidable. */}}
+  {{- $gaps := newScratch -}}
+  {{- range $i, $photo := $largest -}}
+    {{- $gaps.Set (string $i) (slice $photo) -}}
+  {{- end -}}
+  {{- $next := 0 -}}
+  {{- range shuffle $groups -}}
+    {{- range .photos -}}
+      {{- $slot := string (mod $next (len $largest)) -}}
+      {{- $gaps.Set $slot (($gaps.Get $slot) | append .) -}}
+      {{- $next = add $next 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $i, $_ := $largest -}}
+    {{- $gap := $gaps.Get (string $i) -}}
+    {{- $ordered = $ordered | append (index $gap 0) -}}
+    {{- if gt (len $gap) 1 -}}
+      {{- $ordered = $ordered | append (shuffle (after 1 $gap)) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{/* Rotate the sequence, rather than moving the cover alone and creating a repeat. */}}
+  {{- $cover := 0 -}}
+  {{- range $i, $photo := $ordered -}}
+    {{- if eq $photo.filename $.cover -}}{{- $cover = $i -}}{{- end -}}
+  {{- end -}}
+  {{- if $cover -}}
+    {{- $ordered = (after $cover $ordered) | append (first $cover $ordered) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $ordered -}}
